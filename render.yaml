@@ -1,0 +1,27 @@
+# Render blueprint for CampusFlow (free tier).
+# The same web service serves the REST API and the static frontend.
+services:
+  - type: web
+    name: campusflow
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.4
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: DATABASE_URL
+        value: sqlite:///./campusflow.db
+      - key: UPLOAD_DIR
+        value: ./uploads
+      - key: MAX_RESUME_SIZE_MB
+        value: "2"
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: FRONTEND_DIR
+        value: ../frontend
