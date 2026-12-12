@@ -190,7 +190,7 @@ campusflow/
 Requirements: Python 3.12 or newer, Git.
 
 ```bash
-git clone https://github.com/<your-username>/campusflow.git
+git clone https://github.com/RiteshWebWizard/campusflow.git
 cd campusflow
 
 # create and activate a virtual environment
